@@ -12,6 +12,10 @@ class VectorIndex:
 
     def build(self, vectors, metadata):
         vectors = np.asarray(vectors, dtype="float32")
+        if vectors.ndim != 2 or vectors.shape[0] == 0:
+            raise ValueError("Expected at least one two-dimensional embedding vector.")
+        if len(metadata) != vectors.shape[0]:
+            raise ValueError("Each embedding vector must have matching metadata.")
         index = faiss.IndexFlatIP(vectors.shape[1])
         index.add(vectors)
         self.index = index
@@ -22,11 +26,17 @@ class VectorIndex:
 
     def load(self):
         if not self.index_path.exists() or not self.metadata_path.exists():
-            raise FileNotFoundError("Vector index not found. Run: python scripts/ingest.py")
-        self.index = faiss.read_index(str(self.index_path))
-        self.metadata = json.loads(self.metadata_path.read_text(encoding="utf-8"))
+            raise FileNotFoundError("Vector index not found. Run: python -m scripts.ingest")
+        index = faiss.read_index(str(self.index_path))
+        metadata = json.loads(self.metadata_path.read_text(encoding="utf-8"))
+        if index.ntotal != len(metadata):
+            raise ValueError("Vector index metadata is inconsistent. Rebuild the index.")
+        self.index = index
+        self.metadata = metadata
 
     def search(self, query_vector, top_k=4):
+        if self.index is None:
+            raise RuntimeError("Vector index is not loaded. Run: python -m scripts.ingest")
         query_vector = np.asarray(query_vector, dtype="float32")
         scores, ids = self.index.search(query_vector, top_k)
         results = []

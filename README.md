@@ -3,7 +3,7 @@
 A portfolio-ready Retrieval-Augmented Generation (RAG) application for answering questions from synthetic banking policy documents.
 
 ## Skills demonstrated
-- Python, SQL-ready analytics thinking
+- Python and data-analysis foundations
 - Generative AI and prompt engineering
 - LLM applications and RAG
 - Embeddings and FAISS vector search
@@ -18,7 +18,8 @@ A portfolio-ready Retrieval-Augmented Generation (RAG) application for answering
 ## Architecture
 
 ```text
-Synthetic PDF/TXT/MD
+Synthetic policy documents
+(PDF/TXT/MD supported)
         |
    Ingestion
         |
@@ -52,6 +53,10 @@ Synthetic PDF/TXT/MD
 10. Include Docker and GitHub Actions CI.
 
 ## Quick start
+
+### Prerequisites
+- Python 3.11 (the version used in CI and Docker)
+- Internet access the first time the embedding model is downloaded
 
 ### 1. Install
 ```bash
@@ -87,10 +92,20 @@ Swagger UI: `http://127.0.0.1:8000/docs`
 streamlit run app/streamlit_app.py
 ```
 
-### 6. Evaluate retrieval
+### 6. Run with Docker
+Copy `.env.example` to `.env`, configure the LLM values, then run:
+```bash
+docker compose up --build
+```
+
+The image builds the FAISS index and downloads the embedding model during the image build. The API is available at `http://127.0.0.1:8000`, and Docker checks `/ready` for service readiness.
+
+### 7. Evaluate retrieval
 ```bash
 python -m scripts.evaluate
 ```
+
+Evaluation uses top-1 retrieval so its source and keyword scores reflect ranking quality instead of returning the entire sample corpus.
 
 ## Example API request
 ```bash

@@ -1,5 +1,5 @@
 import requests
-from .config import LLM_API_KEY, LLM_BASE_URL, LLM_MODEL
+from .config import LLM_API_KEY, LLM_BASE_URL, LLM_MODEL, REQUEST_TIMEOUT_SECONDS
 from .prompts import SYSTEM_PROMPT, build_user_prompt
 
 def generate_answer(question, contexts):
@@ -16,7 +16,7 @@ def generate_answer(question, contexts):
                 {"role": "user", "content": build_user_prompt(question, contexts)},
             ],
         },
-        timeout=60,
+        timeout=REQUEST_TIMEOUT_SECONDS,
     )
     response.raise_for_status()
     return response.json()["choices"][0]["message"]["content"].strip()

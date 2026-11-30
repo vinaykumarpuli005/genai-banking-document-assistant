@@ -19,3 +19,13 @@ htmlcov/
 .idea/
 .DS_Store
 Thumbs.db
+*.pem
+*.key
+*.p12
+*.pfx
+id_rsa
+id_ed25519
+credentials*.json
+.aws/
+.azure/
+.gcp/
