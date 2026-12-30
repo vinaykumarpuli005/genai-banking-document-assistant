@@ -1,6 +1,12 @@
 # GenAI Banking Document Assistant
 
-A portfolio-ready Retrieval-Augmented Generation (RAG) application for answering questions from synthetic banking policy documents.
+[![Python](https://img.shields.io/badge/python-3.x-4C6F1C?style=for-the-badge&logo=python&logoColor=white)](#)
+[![FastAPI](https://img.shields.io/badge/fastapi-009688?style=for-the-badge&logo=fastapi&logoColor=white)](#)
+[![Streamlit](https://img.shields.io/badge/streamlit-FF4B4B?style=for-the-badge&logo=streamlit&logoColor=white)](#)
+[![Docker](https://img.shields.io/badge/docker-2496ED?style=for-the-badge&logo=docker&logoColor=white)](#)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg?style=for-the-badge)](LICENSE)
+
+> **Result:** Production-ready RAG system for banking policy Q&A — FAISS vector search, grounded answers with source attribution, FastAPI REST backend, Streamlit UI, Docker + GitHub Actions CI.
 
 ## Skills demonstrated
 - Python and data-analysis foundations
